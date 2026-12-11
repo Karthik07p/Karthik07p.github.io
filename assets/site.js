@@ -103,6 +103,6 @@
       if (en.target.dataset.count) countUp(en.target);
       io.unobserve(en.target);
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px 250px 0px' });
   items.forEach(function (el) { io.observe(el); });
 })();

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Olist e-commerce sales and customer analysis · Karthik Pandurangan</title>
+<meta name="description" content="SQL, Python and Power BI analysis of 99,441 orders from a Brazilian marketplace: repeat buying, late deliveries and their effect on reviews, category concentration and payment behaviour.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="../../"><i aria-hidden="true">kp</i>Karthik Pandurangan</a>
+  <nav aria-label="Main">
+    <a href="../../#work">Work</a>
+    <a href="../../assets/Karthik_Pandurangan_Resume.pdf">Resume</a>
+    <a href="http://www.linkedin.com/in/karthik-pandurangan-2b660627a">LinkedIn</a>
+    <a href="https://github.com/Karthik07p">GitHub</a>
+    <button class="theme-btn" type="button">Theme</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="case-head">
+    <p class="label">Data analysis · SQL, Python, Power BI · Dec 2026</p>
+    <h1>Why do customers leave a marketplace after one order?</h1>
+    <p class="lede">I took 99,441 orders from Olist, a Brazilian online marketplace, and asked five business questions: how sales moved, how often customers came back, which categories carried the revenue, where deliveries ran late and what that did to reviews, and how payment method related to order size. The answers are in SQL, a Jupyter notebook and a Power BI dashboard.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://github.com/Karthik07p/olist-ecommerce-analysis">Source on GitHub</a>
+      <a class="btn line" href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">The public dataset</a>
+    </div>
+    <dl class="facts-strip">
+      <div><dt>Data</dt><dd>Olist public dataset, 99,441 orders, Sep 2016 to Oct 2018</dd></div>
+      <div><dt>Tools</dt><dd>Python (pandas), SQL (SQLite, MySQL-ready), Power BI</dd></div>
+      <div><dt>Tables</dt><dd>8 source tables joined into 3 clean ones</dd></div>
+      <div><dt>Output</dt><dd>Notebook, SQL file, 3 charts, one-page dashboard</dd></div>
+    </dl>
+  </section>
+
+  <section class="stats" aria-label="Key findings">
+    <div class="stat bad"><b>3.0%</b><span>of customers ordered twice (2,801 of 93,358)</span></div>
+    <div class="stat bad"><b>2.27 vs 4.29</b><span>average review, late vs on-time delivery</span></div>
+    <div class="stat"><b>62.4%</b><span>of item sales came from the top 10 categories</span></div>
+    <div class="stat"><b>21.4%</b><span>late deliveries in Alagoas, the worst state</span></div>
+  </section>
+
+  <section class="part">
+    <div class="embed"><img src="img/dashboard.png" width="1992" height="1286" alt="Power BI dashboard: item sales of R$13.2 million, 96,478 delivered orders, 6.8% late delivery rate, monthly sales line, top 10 categories, review by delivery timing, late rate by state and a 3.0% repeat customer rate" style="width:100%;height:auto;display:block;border-radius:12px"></div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>What I found</h2>
+      <p><strong>Almost nobody comes back.</strong> Only 2,801 of 93,358 customers with a delivered order placed a second one, a repeat rate of 3.00%. For a marketplace, that makes acquisition the whole business, and it makes every first order matter.</p>
+      <p><strong>Late deliveries hurt reviews badly.</strong> 6.77% of 96,470 delivered orders with both dates arrived after the promised date. Those orders averaged 2.27 out of 5 across 6,381 reviews, against 4.29 across 89,443 for on-time orders, a gap of 2.02 points. This is an association, not proof of cause, but the size of the gap makes delivery the first thing I would look at.</p>
+      <p><strong>Delay is local.</strong> Alagoas had the highest late rate at 21.41%, across 397 eligible deliveries. A national average hides that, which is why the dashboard has a state filter.</p>
+      <p><strong>Sales rest on a few categories.</strong> Delivered orders generated R$13.22 million in item sales, and the ten largest categories made up 62.43%, led by health and beauty at 9.33%.</p>
+      <p><strong>Bigger orders are spread over more instalments.</strong> Orders paid in seven or more instalments averaged R$334.28, against R$120.21 for single-payment orders.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <figure>
+      <img src="img/monthly_sales.png" width="1350" height="600" loading="lazy" alt="Line chart of monthly item sales from January 2017 to August 2018, rising from about R$0.1 million to about R$1 million" style="width:100%;height:auto;display:block;border-radius:12px">
+      <figcaption>Monthly item sales on delivered orders, January 2017 to August 2018. I left out the sparse months at both ends of the data.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="duo">
+      <figure style="margin:0">
+        <img src="img/delivery_reviews.png" width="900" height="600" loading="lazy" alt="Bar chart: average review of 2.27 for late deliveries and 4.29 for on-time deliveries" style="width:100%;height:auto;display:block;border-radius:12px">
+        <figcaption>Late deliveries average 2.27 stars; on-time ones, 4.29.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="img/category_sales.png" width="1200" height="750" loading="lazy" alt="Bar chart of the top 10 product categories by item sales, led by health and beauty" style="width:100%;height:auto;display:block;border-radius:12px">
+        <figcaption>The top 10 categories by item sales, led by health and beauty.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>How I did it</h2>
+      <p>The work followed the same order a real analysis would: load, check, clean, ask questions in SQL, chart, then build the dashboard.</p>
+    </div>
+    <ol class="flow">
+      <li><b>1. Profile</b><span>Row counts, nulls, duplicate keys, order statuses</span></li>
+      <li><b>2. Clean</b><span>Dates, English category names, one review per order</span></li>
+      <li><b>3. Ask in SQL</b><span>Five questions with joins, CASE and window functions</span></li>
+      <li><b>4. Chart</b><span>Three charts saved from the notebook</span></li>
+      <li class="key"><b>5. Dashboard</b><span>Power BI page with year and state filters</span></li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>Decisions that shaped the numbers</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Count repeat buyers by the recurring customer ID, not the per-order ID</td><td>The order table gives each order a fresh customer ID, so using it would show nearly zero repeat customers by construction.</td></tr>
+          <tr><td>Sum items and payments before joining them to orders</td><td>An order can have several items and several payments. Joining them raw would multiply rows and inflate revenue.</td></tr>
+          <tr><td>Keep one review per order, the most recently answered</td><td>Some orders carry more than one review. Keeping all of them would weight those orders twice.</td></tr>
+          <tr><td>Late means the delivery date is after the estimated date</td><td>One written definition, used in the SQL, the charts and the dashboard.</td></tr>
+          <tr><td>Item sales exclude freight and cover delivered orders only</td><td>Freight is not the marketplace's product revenue, and cancelled orders never became sales.</td></tr>
+          <tr><td>Monthly trend starts January 2017 and ends August 2018</td><td>The first and last months hold only a handful of orders and would distort the line.</td></tr>
+          <tr><td>Skip the geolocation table</td><td>The customer table already has the state, and the geolocation file is about a million rows of duplicates.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>The Power BI model</h2>
+      <p>The report has two one-to-many relationships: the order table and the product table each filter the line items. Changing the year or state selects a set of orders, which filters their items, and the category chart re-ranks for that selection. The cards are DAX measures that recalculate under the current filters. Average order value uses <code>DIVIDE</code> so an empty selection returns blank instead of an error, and the late rate averages a 0/1 late flag over rows that have both dates.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>What I would do next</h2>
+      <p>Build a cohort table of first-order month against later orders, to see whether the 3% repeat rate improves for any group. Then test whether delivery delay predicts a low review after controlling for category and state, since the gap I found is only an association.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="read"><h2>Skills this shows</h2></div>
+    <ul class="skills">
+      <li>SQL: joins, CTEs, CASE, window functions</li>
+      <li>Python and pandas data cleaning</li>
+      <li>Defining metrics before computing them</li>
+      <li>Power BI modelling and DAX</li>
+      <li>Telling the story behind the numbers</li>
+      <li>Stating what a result does not prove</li>
+    </ul>
+  </section>
+
+  <nav class="next" aria-label="More work">
+    <a href="../sales-dashboard/">← Sales dashboards</a>
+    <a href="../../#work">All work →</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>Karthik Pandurangan · 2026</span>
+  <span><a href="../../assets/Karthik_Pandurangan_Resume.pdf">Resume</a> · <a href="http://www.linkedin.com/in/karthik-pandurangan-2b660627a">LinkedIn</a> · <a href="https://github.com/Karthik07p">GitHub</a></span>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>
