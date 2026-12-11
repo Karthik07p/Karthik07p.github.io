@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Sales Dashboard · Karthik Pandurangan</title>
-<meta name="description" content="How daily reports, weekly reports and a Slack bot grew into one sales dashboard, and a public demo of it with sample data.">
+<title>Sales Dashboards (India and International) · Karthik Pandurangan</title>
+<meta name="description" content="How daily reports, weekly reports and a Slack bot grew into two sales dashboards, one for India and one for International, with public demos on sample data.">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,18 +30,41 @@
 
   <section class="case-head">
     <p class="label">Case study · CUBE · 2026</p>
-    <h1>From reports nobody had time to read to one sales dashboard</h1>
-    <p class="lede">Management wanted to know what the sales team was doing without asking for it. I started with a daily report, then a weekly one, then a Slack bot that captured standups, and finally replaced all three with a single dashboard. The version here runs on sample data, with fictional names and numbers.</p>
+    <h1>From reports nobody had time to read to two sales dashboards</h1>
+    <p class="lede">Management wanted to know what the sales team was doing without asking for it. I started with a daily report, then a weekly one, then a Slack bot that captured standups, and finally replaced all three with a dashboard. I then built a second one, because the International team and its stakeholders needed something different from the India team. Both demos here run on sample data, with fictional names and numbers.</p>
     <div class="ctas">
-      <a class="btn solid" href="app/">Open the live dashboard</a>
+      <a class="btn solid" href="app/">Open the India dashboard</a>
+      <a class="btn solid" href="international/">Open the International dashboard</a>
       <a class="btn line" href="https://github.com/Karthik07p/sales-dashboard">Source on GitHub</a>
     </div>
     <dl class="facts-strip">
       <div><dt>Role</dt><dd>Product &amp; AI Automation Intern</dd></div>
       <div><dt>Company</dt><dd>CUBE, construction SaaS</dd></div>
       <div><dt>Source</dt><dd>Freshsales CRM and Slack standups</dd></div>
-      <div><dt>Output</dt><dd>Daily and weekly reports, Slack bot, dashboard</dd></div>
+      <div><dt>Output</dt><dd>Daily and weekly reports, Slack bot, India and International dashboards</dd></div>
     </dl>
+  </section>
+
+  <section class="part">
+    <div class="embed"><img src="img/both.png" width="1440" height="900" alt="The India dashboard in light blue next to the International dashboard with a navy sidebar, both showing calls, meetings and pipeline tiles on sample data" style="width:100%;height:auto;display:block;border-radius:12px"></div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>Two dashboards, two sets of stakeholders</h2>
+      <p>The first dashboard served the India sales team and the managers reviewing it. The International team, calling the USA and Canada, had different questions and different readers, so I built them their own instead of stretching the first one.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>India dashboard</th><th>International dashboard</th></tr></thead>
+        <tbody>
+          <tr><td>Built for</td><td>The India sales team and the managers who review it each week</td><td>The USA and Canada outreach callers, and the people who follow their pipeline</td></tr>
+          <tr><td>Regions</td><td>Nine tabs: North, South, West and East zones, plus USA, Canada, Australia, Europe and rest of world</td><td>USA and Canada, with Overview, Meetings, Deals, Calls and Next activity views</td></tr>
+          <tr><td>What it needed</td><td>A weekly review page with a Present mode and a print-ready PDF</td><td>Days in Eastern Time, the remark on each call, deals by pipeline, and a list of what to do next</td></tr>
+          <tr><td>Look</td><td>Light blue, one page for a meeting</td><td>Navy sidebar and a working view for going through the day</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="part">
@@ -61,7 +84,7 @@
       <li><b>1. Daily report</b><span>What happened today</span></li>
       <li><b>2. Weekly report</b><span>What changed this week</span></li>
       <li><b>3. Slack bot</b><span>What people said they did</span></li>
-      <li class="key"><b>4. Sales dashboard</b><span>All of it, for any period</span></li>
+      <li class="key"><b>4. Sales dashboards</b><span>All of it, for any period, one per audience</span></li>
     </ol>
     <ol class="timeline">
       <li>
@@ -98,13 +121,14 @@
         </div>
       </li>
       <li>
-        <div class="when"><b>Step 4</b><span>Sales dashboard</span></div>
+        <div class="when"><b>Step 4</b><span>Sales dashboards</span></div>
         <div class="what">
-          <h3>Put it all in one page that works for any date range <small>The version you can open below</small></h3>
+          <h3>Put it all in one page that works for any date range <small>Then a second page for the International team</small></h3>
           <ul>
             <li><b>What it does:</b> one self-contained page with an Overview, a Meetings tab and one tab per region. Pick any period and every number, chart and table recalculates in the browser from dated CRM snapshots.</li>
             <li><b>Why one page:</b> management reads it without opening the CRM, a click on any figure lists the records behind it, and there is nothing to send or attach.</li>
             <li><b>What it replaced:</b> the long Word review, the daily PDF and most of the weekly PDF.</li>
+            <li><b>Second dashboard:</b> the International callers worked to US and Canadian business hours and wanted to see what was said on each call, so I built a separate dashboard for them on the same idea instead of adding more tabs to the first.</li>
           </ul>
         </div>
       </li>
@@ -132,12 +156,15 @@
 
   <section class="part">
     <div class="read">
-      <h2>About this demo</h2>
+      <h2>About these demos</h2>
       <p>The real dashboard holds company data, so it cannot be public. I rebuilt it with the same engine and layout and fed it a generated history instead: ten fictional salespeople, nine regions (North, South, West and East zones, plus USA, Canada, Australia, Europe and the rest of the world), and about four months of invented activity. Every name, company and figure is fictional and the page says so.</p>
       <p>Try a different date range, switch regions, filter by owner, or click a figure to see the deals behind it. The generator and the build script are in the repository.</p>
-      <p><a href="app/">Open it full screen →</a></p>
+      <p><a href="app/">Open the India dashboard full screen →</a> · <a href="international/">Open the International dashboard full screen →</a></p>
     </div>
+    <h3 style="margin:0 0 .5rem">India dashboard</h3>
     <div class="embed pdf"><iframe src="app/" title="Sales dashboard demo with sample data" loading="lazy"></iframe></div>
+    <h3 style="margin:1.5rem 0 .5rem">International dashboard</h3>
+    <div class="embed pdf"><iframe src="international/" title="International sales dashboard demo with sample data" loading="lazy"></iframe></div>
   </section>
 
   <section class="part">
@@ -148,6 +175,7 @@
       <li>Metric definitions</li>
       <li>Slack automation</li>
       <li>Dashboard design</li>
+      <li>Designing for different stakeholders</li>
       <li>Synthetic data for safe demos</li>
     </ul>
   </section>
