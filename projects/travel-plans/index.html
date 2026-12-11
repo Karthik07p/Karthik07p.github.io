@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Travel Plans: Slack bot and dashboard · Karthik Pandurangan</title>
+<meta name="description" content="A Slack bot and dashboard that turns on-site client meetings into cards, asks the right people to go, and shows who is where. Live demo on invented data.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="me" href="../../"><i aria-hidden="true">kp</i>Karthik Pandurangan</a>
+  <nav aria-label="Main">
+    <a href="../../#work">Work</a>
+    <a href="../../assets/Karthik_Pandurangan_Resume.pdf">Resume</a>
+    <a href="http://www.linkedin.com/in/karthik-pandurangan-2b660627a">LinkedIn</a>
+    <a href="https://github.com/Karthik07p">GitHub</a>
+    <button class="theme-btn" type="button">Theme</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="case-head">
+    <p class="label">Case study · CUBE · 2026</p>
+    <h1>A Slack form and a dashboard that show who is travelling where</h1>
+    <p class="lede">Reps booked on-site client meetings in chat, and nobody could see in one place which meetings still had no one to attend them. I built a Slack bot that captures each meeting as a card, asks the right people to go, keeps a shared calendar in step, and feeds a dashboard that shows where everyone is at any time. The demo here runs on invented people and companies.</p>
+    <div class="ctas">
+      <a class="btn solid" href="demo/">Open the live demo</a>
+      <a class="btn line" href="https://github.com/Karthik07p/travel-plans-bot">Source on GitHub</a>
+    </div>
+    <dl class="facts-strip">
+      <div><dt>Role</dt><dd>Product &amp; AI Automation Intern</dd></div>
+      <div><dt>Company</dt><dd>CUBE, construction SaaS</dd></div>
+      <div><dt>Built with</dt><dd>Slack API, Cloudflare Workers and D1, Google Calendar</dd></div>
+      <div><dt>Output</dt><dd>Slack bot, trip planner, two-tab dashboard</dd></div>
+    </dl>
+  </section>
+
+  <section class="part">
+    <div class="embed"><img src="img/schedules.png" width="1440" height="900" alt="Schedules tab: a four-week timeline of four travellers with trips as bars and meetings as green squares" style="width:100%;height:auto;display:block;border-radius:12px"></div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>What it does</h2>
+      <ul>
+        <li><b>Log a meeting</b> with <code>/visit</code> or a pinned button. One form takes up to six meetings and asks for company, city, time, contact, objective, deal value and stage, and who should go.</li>
+        <li><b>One card per meeting</b> in the channel. Tagged people get a message with I'll go and Can't make it buttons. The card moves from Needs traveller to Confirmed, Visited or Cancelled, and the calendar event follows.</li>
+        <li><b>Trips:</b> a traveller announces a trip, and reps book meetings straight into it. The post shows how many free hours are left.</li>
+        <li><b>A morning digest</b> lists meetings in the next two weeks with nobody confirmed, nudges people who have not answered, and asks the rep afterwards whether the meeting happened.</li>
+        <li><b>Dashboard:</b> a Meetings board (next 7 days, future, planned, done) and a Schedules tab with a team timeline and an hour-by-hour week.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>Decisions that shaped it</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Put the form inside Slack</td><td>Reps already planned in the channel, so logging a meeting takes no new habit.</td></tr>
+          <tr><td>One card per meeting, edited in place</td><td>The channel stays readable, and the card is always the current state.</td></tr>
+          <tr><td>Meetings with no traveller go in a Planned column</td><td>It makes the gap visible, so someone still has to go.</td></tr>
+          <tr><td>Free hours counted with one hour of travel after each meeting</td><td>It stops reps from booking two meetings a traveller cannot reach.</td></tr>
+          <tr><td>Filters kept in the link</td><td>A manager can share a view of one traveller or one city.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="read">
+      <h2>About this demo</h2>
+      <p>The real dashboard holds client names, so it cannot be public. This version is the same page, built from invented people, companies and meetings, and dates that shift so it always looks current. Booking a meeting in the demo posts nothing.</p>
+      <p><a href="demo/">Open the demo full screen →</a></p>
+    </div>
+    <div class="embed pdf"><iframe src="demo/" title="Travel Plans dashboard demo with invented data" loading="lazy"></iframe></div>
+  </section>
+
+  <section class="part">
+    <div class="read"><h2>Skills this shows</h2></div>
+    <ul class="skills">
+      <li>Slack app and workflow design</li>
+      <li>Serverless backend (Cloudflare Workers, D1)</li>
+      <li>Calendar integration</li>
+      <li>Dashboard design</li>
+      <li>Synthetic data for safe demos</li>
+    </ul>
+  </section>
+
+  <nav class="next" aria-label="More work">
+    <a href="../sales-dashboard/">← Sales dashboards</a>
+    <a href="../../#work">All work →</a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <span>Karthik Pandurangan · 2026</span>
+  <span><a href="../../assets/Karthik_Pandurangan_Resume.pdf">Resume</a> · <a href="http://www.linkedin.com/in/karthik-pandurangan-2b660627a">LinkedIn</a> · <a href="https://github.com/Karthik07p">GitHub</a></span>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>
