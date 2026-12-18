@@ -5,7 +5,7 @@ Live at **https://karthik07p.github.io**
 PRDs, prototypes and analyses from B2B SaaS and AI products, built as a hand-written static site.
 
 ## Case studies
-- **CUBE: fixing the trial-to-paid drop-off**: funnel analysis, PRD and clickable prototype
+- **From free trial to paid plan**: funnel analysis, PRD and clickable prototype
 - **SwasthyaSaathi**: vernacular GenAI triage assistant, live web app
 - **AI Try-On**: PRD for AR jewellery try-on
 - **Microsoft Link to Windows**: product teardown

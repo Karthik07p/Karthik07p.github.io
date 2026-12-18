@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="light dark" name="color-scheme"/>
+<title>From free trial to paid plan · Karthik Pandurangan</title>
+<meta name="description" content="An anonymised B2B SaaS case study on trial conversion, sales follow-up and self-service checkout. Includes an interactive prototype."/>
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/site.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="top">
+<a class="me" href="../../"><i aria-hidden="true">kp</i>Karthik Pandurangan</a>
+<nav aria-label="Main">
+<a href="../../#work">Work</a>
+<a href="../../assets/Karthik_Pandurangan_Resume.pdf">Resume</a>
+<a href="http://www.linkedin.com/in/karthik-pandurangan-2b660627a">LinkedIn</a>
+<a href="https://github.com/Karthik07p">GitHub</a>
+<button class="theme-btn" type="button">Theme</button>
+</nav>
+</header>
+<main class="wrap">
+<section class="case-head">
+<p class="label">Product case study · B2B SaaS · 3 min read</p>
+<h1>Why did teams start a trial but rarely upgrade?</h1>
+<p class="lede">Most teams got their workspace running. Few became paying customers. When I compared product activity with sales records, I found that some teams were already using the product without a matching deal in the CRM.</p>
+<div class="ctas"><a class="btn solid" href="#prototype">Try the prototype ↓</a><a class="btn line" href="#decision">See what I prioritised</a></div>
+<dl class="facts-strip">
+<div><dt>My role</dt><dd>Business &amp; AI Automation Intern</dd></div>
+<div><dt>Analysis</dt><dd>Trial activity and CRM deals</dd></div>
+<div><dt>Deliverables</dt><dd>PRD and interactive prototype</dd></div>
+<div><dt>Status</dt><dd>Proposed design</dd></div>
+</dl>
+</section>
+<section class="part"><div class="read">
+<p><em>This case draws on my internship work. I’ve omitted company figures and recreated the experience as Fieldloom, a fictional project management tool for construction teams.</em></p>
+<h2>Where did the journey break?</h2>
+<p>I started with a question about onboarding. Were teams giving up before they could use the software? The product records showed which workspaces went live. The sales team tracked deals separately, so neither source could tell me how far a trial progressed on its own.</p>
+<p>I matched workspaces to CRM deals by portal URL, removed test accounts and duplicates, and checked a sample of deals manually. I separated customers who signed contracts before getting a workspace. Counting them as successful trials would have made the self-service journey look healthier than it was.</p>
+<p>Most genuine trials reached activation. The biggest drop came between activation and payment. Two gaps stood out.</p>
+</div>
+<ol class="moves">
+<li><div><strong>Who helps the customer?</strong> Many self-service trials had no matching deal. I couldn’t tell whether anyone had followed up. A missing record alone can’t prove that nobody called.</div></li>
+<li><div><strong>How does a customer buy?</strong> A team ready to keep its project had to find someone to arrange payment. There was no way to upgrade inside the workspace.</div></li>
+</ol></section>
+<section class="part" id="decision"><div class="read">
+<h2>Why I put sales follow-up ahead of checkout</h2>
+<p>I ranked nine requirements using RICE. I estimated how many teams each change would reach, how much it might help and how confident I was, then weighed those estimates against implementation effort.</p>
+<p>Creating a deal and assigning an owner at sign-up came first. It would give teams a contact and let us measure how long they waited for help. Faster provisioning would reach fewer teams because most already got through setup.</p>
+<p>Checkout went into the second phase. It would help buyers who already knew what they wanted, but it wouldn’t tell us why other teams stalled. I’d first give those teams a clear next step and a way to ask for help.</p>
+</div></section>
+<section class="part" id="prototype"><div class="read">
+<h2>Try the Fieldloom trial</h2>
+<p>Imagine you’re coordinating a building project. You want to share drawings with colleagues before committing to a subscription. Start a trial, choose your team size and watch the owner change in the CRM panel. Then complete a setup task and skip ahead to the reminder.</p>
+<p>At checkout, change the seat count and choose between paying directly and requesting a quote. All accounts, prices, messages and transactions are simulated.</p>
+<p><a href="prototype.html">Open the prototype full screen →</a></p>
+</div>
+<div class="embed proto"><iframe id="proto" loading="lazy" src="prototype.html" title="Clickable prototype of the proposed trial-to-paid flow"></iframe></div>
+<script>
+      // Size the prototype frame to its content (same origin), so there is no empty band or inner scrollbar.
+      (function () {
+        var f = document.getElementById('proto');
+        function fit() {
+          try { var d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {}
+        }
+        f.addEventListener('load', function () {
+          fit();
+          try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
+        });
+        addEventListener('resize', fit);
+      })();
+    </script>
+</section>
+<section class="part"><div class="read">
+<h2>How I’d know if it worked</h2>
+<p>I’d measure the share of genuine trials that upgrade within 30 days of sign-up. I’d recalculate the baseline using that same window and wait until every trial in each monthly group had the full 30 days to convert.</p>
+<p>For the first release, I’d track owner assignment, time to first contact and first-project completion. If follow-up got faster but teams still left before sharing a file, I’d interview those teams about setup before investing further in checkout.</p>
+<p>I’d report counts alongside rates for both self-service and sales-assisted trials. With a small sample, a single deal can shift the percentage considerably. The prototype illustrates my proposal. Conversion impact remains untested.</p>
+</div></section>
+<nav aria-label="More work" class="next">
+<a href="../../#work">← All work</a>
+<a href="../swasthyasaathi/">Next: SwasthyaSaathi, vernacular AI triage →</a>
+</nav>
+</main>
+<footer class="foot">
+<span>Karthik Pandurangan · 2026</span>
+<span><a href="../../assets/Karthik_Pandurangan_Resume.pdf">Resume</a> · <a href="http://www.linkedin.com/in/karthik-pandurangan-2b660627a">LinkedIn</a> · <a href="https://github.com/Karthik07p">GitHub</a></span>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

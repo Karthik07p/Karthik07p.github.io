@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <style>body{margin:0}</style>
-<title>Trial-to-Paid Prototype</title>
+<title>Fieldloom · Trial prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -140,10 +140,10 @@ aside.log h3 span { font: 500 11px var(--mono); color: var(--muted) }
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Trial-to-paid flow, proposed</h1>
-      <p class="sub">Clickable prototype for the PRD. Walk a sample sign-up from the pricing page to a paid portal; the right panel shows what reaches the CRM at each step. Sample data only.</p>
+      <h1>Fieldloom · Trial walkthrough</h1>
+      <p class="sub">Fictional product with simulated accounts and prices. Follow a team from sign-up to payment and see each update in the CRM.</p>
     </div>
-    <label class="toggle"><input type="checkbox" id="notes" checked> Show requirement tags (R1 to R9)</label>
+    <label class="toggle"><input type="checkbox" id="notes"> Show requirement tags (R1 to R9)</label>
   </header>
 
   <ol class="rail" id="rail" aria-label="Flow steps"></ol>
@@ -154,7 +154,7 @@ aside.log h3 span { font: 500 11px var(--mono); color: var(--muted) }
       <div class="screen" id="screen"></div>
     </section>
     <aside class="log" aria-label="Behind the scenes">
-      <h3>Behind the scenes <span>Freshsales</span></h3>
+      <h3>Behind the scenes <span>CRM</span></h3>
       <div class="deal" id="deal"></div>
       <ul class="events" id="events"></ul>
       <p class="before" id="before"></p>
@@ -168,19 +168,19 @@ const STEPS = [
   { key: "ready", label: "Portal live" }, { key: "setup", label: "First project" }, { key: "nudge", label: "Day 10 nudge" },
   { key: "upgrade", label: "Upgrade" }
 ];
-// Prices from cube.ms/pricing (annual billing, INR, per user per month), viewed 27 Oct 2026
-const PRICE = { cde: 2499, pm: 3999 };
+// Fictional monthly prices per seat, billed annually.
+const PRICE = { cde: 800, pm: 1500 };
 const BEFORE = {
-  cta: "Today: six different CTA labels; trial length not stated.",
-  signup: "Today: same entry screen. Nothing reaches the CRM.",
-  qualify: "Today: no questions, so a 5-person studio and a city corporation get the same trial.",
-  ready: "Today: some requests wait at Trial_Requested; 2 never went live. 18 of 28 sign-ups never got a deal.",
-  setup: "Today: an empty portal. 26 of 28 trials went live, but there is no first-run guidance.",
-  nudge: "Today: trials expire silently. Old trials were bulk-extended to 30 Sep 2026.",
-  upgrade: "Today: no upgrade inside the trial. 0 of 28 self-serve trials paid on their own."
+  cta: "How long can I try the product?",
+  signup: "Will anyone know I started a trial?",
+  qualify: "Can I get help for a larger team?",
+  ready: "Who can help me set up my workspace?",
+  setup: "What should I do first?",
+  nudge: "When does my trial end?",
+  upgrade: "Can I pay here and keep my project?"
 };
 const S = {
-  i: 0, done: new Set(), email: "priya@studiokestrel.in", role: "BIM coordinator", size: "11-50", type: "Commercial building",
+  i: 0, done: new Set(), email: "priya@studio.example", role: "BIM coordinator", size: "11-50", type: "Commercial building",
   tasks: [
     { t: "Create your first project", d: "Pre-filled: Office tower, Pune", done: false },
     { t: "Upload a model or drawing", d: "Or use the sample IFC model", done: false },
@@ -213,7 +213,7 @@ function enter(k) {
   S.done.add(k);
   const key = STEPS[k].key;
   if (key === "qualify") log(`Contact created: ${S.email}`, "Day 0, 10:02");
-  if (key === "ready") { log(`Deal created in Self-Serve plan, stage Trial. Owner: ${ownerFor()}`, "Day 0, 10:03"); log("Portal live in 48 seconds; trial ends day 14", "Day 0, 10:03"); }
+  if (key === "ready") { log(`Trial deal created. Owner: ${ownerFor()}`, "Day 0, 10:03"); log("Portal live in 48 seconds; trial ends day 14", "Day 0, 10:03"); }
   if (key === "setup") log("Event: portal_live, first_session_started", "Day 0, 10:05");
   if (key === "nudge") log(`Day 10 nudge sent (in-app + email). Checklist ${S.tasks.filter(t => t.done).length} of 5`, "Day 10, 09:00");
   if (key === "upgrade") log("Event: upgrade_screen_viewed", "Day 10, 09:14");
@@ -222,32 +222,32 @@ function enter(k) {
 function screen() {
   const k = STEPS[S.i].key;
   if (k === "cta") return {
-    url: "cube.ms/pricing",
-    html: `<div class="brand">CUBE</div>
+    url: "fieldloom.example/pricing",
+    html: `<div class="brand">Fieldloom</div>
       <div class="hero">
         <h2>Run your next project on one platform</h2>
         <p class="muted">Documents, reviews, issues and transmittals for design and construction teams.</p>
-        <div class="row"><button class="btn" data-next>Start 14-day free trial</button><button class="btn ghost" data-next>Talk to sales</button>${pin("one CTA label")}</div>
+        <div class="row"><button class="btn" data-next>Start 14-day free trial</button>${pin("one CTA label")}</div>
         <div class="offer"><span>14 days, full CDE</span><span>No credit card</span><span>Keep your data when you upgrade</span></div>
       </div>
       <p class="small muted">Every button on the site uses the same words, and the trial length is stated up front.</p>`
   };
   if (k === "signup") return {
-    url: "app.cube.ms/signup",
-    html: `<div class="brand">CUBE</div><h2>Start your free trial</h2>
+    url: "app.fieldloom.example/signup",
+    html: `<div class="brand">Fieldloom</div><h2>Start your free trial</h2>
       <div class="col" style="max-width:420px">
-        <label class="field" for="email">Work email<input id="email" type="email" value="${S.email}" autocomplete="off"></label>
+        <label class="field" for="email">Work email<input readonly id="email" type="email" value="${S.email}" autocomplete="off"></label>
         <button class="btn" data-next>Continue</button>
         <p class="small muted" style="text-align:center">or</p>
         <div class="sso"><button class="btn quiet" data-next>Google</button><button class="btn quiet" data-next>Microsoft</button><button class="btn quiet" data-next>Apple</button></div>
       </div>
-      <p class="small muted">The entry screen stays as it is today. ${pin("R8 test flag: staff domains are tagged here")}</p>`
+      <p class="small muted">Use the sample address to continue. ${pin("R8 test flag: staff domains are tagged here")}</p>`
   };
   if (k === "qualify") {
     const chips = (name, opts) => `<div class="chips" role="group">${opts.map(o => `<button class="chip" data-chip="${name}" aria-pressed="${S[name] === o}">${o}</button>`).join("")}</div>`;
     return {
-      url: "app.cube.ms/signup/about-you",
-      html: `<div class="brand">CUBE</div><h2>Three quick questions ${pin("R2")}</h2>
+      url: "app.fieldloom.example/signup/about-you",
+      html: `<div class="brand">Fieldloom</div><h2>Three quick questions ${pin("R2")}</h2>
         <p class="muted">So we set up the right portal for you. Takes about 20 seconds.</p>
         <div class="col"><h3>Your role</h3>${chips("role", ["BIM coordinator", "Project manager", "Architect", "Owner / developer", "Other"])}</div>
         <div class="col"><h3>Company size</h3>${chips("size", ["1-10", "11-50", "51-200", "200+"])}</div>
@@ -258,8 +258,8 @@ function screen() {
   if (k === "ready" && S.book === "pick") {
     const B = S.booking, opt = (f, o) => `<button class="chip" data-bk="${f}" aria-pressed="${B[f] === o}">${o}</button>`;
     return {
-      url: "studiokestrel.app.cube.ms/book-setup-call",
-      html: `<div class="brand">CUBE</div><h2 tabindex="-1">Book a 20-min setup call ${pin("R1")}</h2>
+      url: "studio.fieldloom.example/book-setup-call",
+      html: `<div class="brand">Fieldloom</div><h2 tabindex="-1">Book a 20-min setup call ${pin("R1")}</h2>
         <p class="muted">A product specialist walks you through your portal on video. All times IST.</p>
         <div class="col"><h3>Day</h3><div class="chips" role="group" aria-label="Day">${SLOTS.days.map(o => opt("day", o)).join("")}</div></div>
         <div class="col"><h3>Time (IST)</h3><div class="chips" role="group" aria-label="Time">${SLOTS.times.map(o => opt("time", o)).join("")}</div></div>
@@ -270,20 +270,20 @@ function screen() {
   if (k === "ready" && S.book === "done") {
     const B = S.booking;
     return {
-      url: "studiokestrel.app.cube.ms/book-setup-call/confirmed",
+      url: "studio.fieldloom.example/book-setup-call/confirmed",
       html: `<div class="banner ok"><strong>Your setup call is booked</strong><span class="small">Invite sent to ${S.email}</span></div>
         <h2 tabindex="-1">You're booked for ${B.day.replace(" (day 1)", "")}, ${B.time} ${pin("R1")}</h2>
-        <div class="deal"><dl><dt>When</dt><dd>${B.day}, ${B.time} IST</dd><dt>Length</dt><dd>20 min</dd><dt>With</dt><dd>${ownerFor() === "Enterprise team" ? "Enterprise specialist" : "Product specialist"}</dd><dt>Focus</dt><dd>${B.topic || "Not chosen"}</dd><dt>Join</dt><dd>meet.cube.ms/setup-xxxx (link in invite)</dd></dl></div>
-        <div class="row"><button class="btn quiet" type="button">Add to calendar</button><button class="btn" data-book="home">Back to welcome</button></div>`
+        <div class="deal"><dl><dt>When</dt><dd>${B.day}, ${B.time} IST</dd><dt>Length</dt><dd>20 min</dd><dt>With</dt><dd>${ownerFor() === "Enterprise team" ? "Enterprise specialist" : "Product specialist"}</dd><dt>Focus</dt><dd>${B.topic || "Not chosen"}</dd><dt>Join</dt><dd>meet.fieldloom.example/setup-xxxx (link in invite)</dd></dl></div>
+        <div class="row"><button class="btn" data-book="home">Back to welcome</button></div>`
     };
   }
   if (k === "ready") return {
-    url: "studiokestrel.app.cube.ms",
-    html: `<div class="banner ok"><strong>Your portal is live</strong><span class="small">studiokestrel.app.cube.ms ${pin("R3 instant")}</span></div>
+    url: "studio.fieldloom.example",
+    html: `<div class="banner ok"><strong>Your portal is live</strong><span class="small">studio.fieldloom.example ${pin("R3 instant")}</span></div>
       <h2>Welcome, Priya</h2>
       <p class="muted">Your trial runs for 14 days, until day 14. Everything you create stays when you upgrade.</p>
       <div class="card row" style="justify-content:space-between">
-        <div><h3>Your CUBE contact ${pin("R1")}</h3><p class="small muted">${ownerFor() === "Enterprise team" ? "An enterprise specialist will call within one business day." : "Reach your product specialist any time from the help menu."}</p></div>
+        <div><h3>Your Fieldloom contact ${pin("R1")}</h3><p class="small muted">${ownerFor() === "Enterprise team" ? "An enterprise specialist will call within one business day." : "Reach your product specialist any time from the help menu."}</p></div>
         ${S.booked ? `<div class="col" style="gap:6px"><p class="small"><strong>Booked:</strong> ${S.booking.day}, ${S.booking.time} IST · 20 min</p><div class="row" style="gap:8px"><button class="btn quiet" data-book="open">Change</button><button class="btn quiet" data-book="cancel">Cancel call</button></div></div>`
           : `<button class="btn quiet" data-book="open">Book a 20-min setup call</button>`}
       </div>
@@ -293,10 +293,10 @@ function screen() {
     const n = S.tasks.filter(t => t.done).length, day = k === "nudge" ? 10 : 0;
     const list = S.tasks.map((t, j) => `<li class="${t.done ? "done" : ""}"><span class="box" aria-hidden="true">${t.done ? "✓" : ""}</span><span class="t">${t.t}<small>${t.d}</small></span>${t.done ? "" : `<button class="btn quiet" data-task="${j}">Do it</button>`}</li>`).join("");
     const banner = k === "nudge"
-      ? `<div class="banner nudge"><div><strong>4 days left in your trial</strong> ${pin("R7")}<p class="small">You have ${n} of 5 setup steps done. Upgrade now and your project, files and issues carry over.</p></div><div class="row"><button class="btn" data-next>See plans</button><button class="btn quiet">Talk to sales</button></div></div>`
+      ? `<div class="banner nudge"><div><strong>4 days left in your trial</strong> ${pin("R7")}<p class="small">You have ${n} of 5 setup steps done. Upgrade now and your project, files and issues carry over.</p></div><div class="row"><button class="btn" data-next>See plans</button><button class="btn quiet" data-jump="3">Contact options</button></div></div>`
       : `<div class="banner trial"><span class="small"><strong>Day ${day + 1} of 14</strong> in your trial</span><div class="meter" aria-hidden="true"><i style="width:${(day + 1) / 14 * 100}%"></i></div><button class="btn ghost" data-jump="6">Upgrade</button></div>`;
     return {
-      url: "studiokestrel.app.cube.ms/home",
+      url: "studio.fieldloom.example/home",
       html: `${banner}
         <div class="app"><nav class="side"><div class="on">Home</div><div>Projects</div><div>Folders</div><div>Issues</div><div>Reviews</div><div>Transmittals</div></nav>
           <div class="col"><div class="row" style="justify-content:space-between"><h2>Get set up ${pin("R6")}</h2><span class="small muted">${n} of 5 done</span></div>
@@ -310,19 +310,19 @@ function screen() {
     const plan = (id, name, mods) => `<div class="plan"><h3>${name}</h3><p class="small muted">${mods}</p><p class="price">${inr(PRICE[id])}<span class="small muted"> / user / month</span></p>
       <div class="row"><span class="stepper"><button data-seat="${id}" data-d="-1" aria-label="Fewer ${name} seats">−</button><output>${S.seats[id]}</output><button data-seat="${id}" data-d="1" aria-label="More ${name} seats">+</button></span><span class="small muted">seats</span></div></div>`;
     if (S.paid) return {
-      url: "studiokestrel.app.cube.ms/billing",
+      url: "studio.fieldloom.example/billing",
       html: `<div class="banner ok"><strong>Studio Kestrel is on a paid plan</strong></div>
         <h2>You're all set</h2>
         <p class="muted">Your project, files and issues from the trial are still here. Your invoice goes to ${S.email}.</p>
         <div class="row"><button class="btn" data-jump="0">Restart the walkthrough</button></div>`
     };
     return {
-      url: "studiokestrel.app.cube.ms/upgrade",
+      url: "studio.fieldloom.example/upgrade",
       html: `<h2>Choose your plan ${pin("R4")}</h2>
-        <p class="muted">Annual billing. Your trial data carries over. Prices from the CUBE pricing page.</p>
+        <p class="muted">Annual billing. Your trial data carries over. Illustrative prices only.</p>
         <div class="plans">${plan("cde", "Common Data Environment", "Folders, issues, reviews, tasks, transmittals")}${plan("pm", "Project Management", "Schedules, estimates, contracts, bills")}</div>
         <div class="total"><span class="muted small">${S.seats.cde + S.seats.pm} seats × 12 months, billed annually</span><strong>${inr(total)}<span class="small muted"> / year</span></strong></div>
-        <div class="row"><button class="btn" data-pay ${total ? "" : "disabled"}>Pay by card</button><button class="btn quiet" data-quote>Request a quote instead</button></div>`
+        <div class="row"><button class="btn" data-pay ${total ? "" : "disabled"}>Pay by card</button><button class="btn quiet" data-quote ${total ? "" : "disabled"}>Request a quote instead</button></div>`
     };
   }
 }
@@ -334,9 +334,9 @@ function render() {
   $("rail").innerHTML = STEPS.map((s, j) => `<li><button data-jump="${j}" ${j === S.i ? 'aria-current="step"' : ""} class="${S.done.has(j) && j !== S.i ? "done" : ""}"><b>${String(j + 1).padStart(2, "0")}</b>${s.label}</button></li>`).join("");
   const reached = S.done.has(3);
   const stage = S.paid ? '<span class="stagepill won">Pro Plan (Won)</span>' : reached ? '<span class="stagepill">Trial</span>' : "Not created yet";
-  $("deal").innerHTML = `<dl><dt>Deal</dt><dd>${reached ? "Studio Kestrel - Self-serve" : "Not created yet"}</dd><dt>Stage</dt><dd>${stage} ${pin("R9")}</dd><dt>Owner</dt><dd>${reached ? ownerFor() : "None"}</dd><dt>Portal</dt><dd>${reached ? "studiokestrel.app.cube.ms" : "None"}</dd></dl>`;
+  $("deal").innerHTML = `<dl><dt>Deal</dt><dd>${reached ? "Studio Kestrel" : "Not created yet"}</dd><dt>Stage</dt><dd>${stage} ${pin("R9")}</dd><dt>Owner</dt><dd>${reached ? ownerFor() : "None"}</dd><dt>Portal</dt><dd>${reached ? "studio.fieldloom.example" : "None"}</dd></dl>`;
   $("events").innerHTML = S.events.length ? S.events.map(e => `<li class="${e.fresh ? "new" : ""}"><time>${e.when}</time>${e.text}</li>`).join("") : '<li class="muted">Nothing yet. Start the trial to see what the CRM receives.</li>';
-  $("before").innerHTML = `<b>Before:</b> ${BEFORE[STEPS[S.i].key]}`;
+  $("before").innerHTML = `<b>User question</b> · ${BEFORE[STEPS[S.i].key]}`;
 }
 
 document.addEventListener("click", e => {
@@ -353,7 +353,7 @@ document.addEventListener("click", e => {
     if (a === "confirm") {
       const B = S.booking, slot = `${B.day}, ${B.time} IST`;
       log(`Meeting ${S.booked ? "rescheduled" : "booked"}: 20-min setup call, ${slot}. Owner notified ${pin("R1")}`, "Day 0, 10:04");
-      log(`Deal activity: meeting added to Studio Kestrel - Self-serve${B.topic ? `; focus: ${B.topic.toLowerCase()}` : ""}`, "Day 0, 10:04");
+      log(`Deal activity: meeting added to Studio Kestrel${B.topic ? `; focus: ${B.topic.toLowerCase()}` : ""}`, "Day 0, 10:04");
       S.booked = true; S.book = "done";
     }
     if (a === "cancel") { log("Meeting cancelled by trial user. Owner notified; deal activity updated", "Day 0, 10:06"); S.booked = false; S.booking = { day: null, time: null, topic: null }; }
@@ -376,7 +376,7 @@ document.addEventListener("click", e => {
 });
 function refocus(sel) { const el = sel && $("screen").querySelector(sel); if (el) el.focus(); }
 $("notes").addEventListener("change", e => document.body.classList.toggle("notes", e.target.checked));
-document.body.classList.add("notes");
+
 render();
 </script>
 
