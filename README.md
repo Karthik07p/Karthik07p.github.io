@@ -1,4 +1,4 @@
-# Karthik's Product Portfolio
+# Karthik's Portfolio
 
 Live at **https://karthik07p.github.io**
 
