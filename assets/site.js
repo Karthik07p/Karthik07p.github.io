@@ -1,4 +1,4 @@
-/* Shared behaviour: theme toggle, Selected Work filter, slide viewers, scroll reveals. No dependencies. */
+/* Shared behaviour: theme toggle, slide viewers, scroll reveals. No dependencies. */
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -24,36 +24,6 @@
     paint();
   });
 
-  // ---- Selected Work filter ----
-  var group = document.getElementById('work-filter');
-  if (group) {
-    var rows = [].slice.call(document.querySelectorAll('#work [data-cats]'));
-    var chips = [].slice.call(group.querySelectorAll('button[data-filter]'));
-    var count = document.getElementById('work-count');
-    function has(r, v) { return v === 'all' || r.dataset.cats.split(' ').indexOf(v) > -1; }
-    // add the number of projects to each chip
-    chips.forEach(function (b) {
-      var n = rows.filter(function (r) { return has(r, b.dataset.filter); }).length;
-      b.insertAdjacentHTML('beforeend', ' <i aria-hidden="true">' + n + '</i>');
-      b.setAttribute('aria-label', b.textContent.replace(/\s*\d+$/, '') + ', ' + n + (n === 1 ? ' project' : ' projects'));
-    });
-    function apply(v) {
-      var shown = 0;
-      chips.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === v ? 'true' : 'false'); });
-      rows.forEach(function (r) { var on = has(r, v); r.hidden = !on; if (on) shown++; });
-      if (count) count.textContent = shown + (shown === 1 ? ' project' : ' projects');
-    }
-    chips.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
-    // left/right arrows move between chips, like a toolbar
-    group.addEventListener('keydown', function (e) {
-      var i = chips.indexOf(document.activeElement);
-      if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-      chips[(i + (e.key === 'ArrowRight' ? 1 : -1) + chips.length) % chips.length].focus();
-      e.preventDefault();
-    });
-    apply('all');
-  }
-
   // ---- slide viewer: one slide at a time, arrows and keys ----
   document.querySelectorAll('.slides').forEach(function (box) {
     var imgs = [].slice.call(box.querySelectorAll('.slide'));
@@ -70,13 +40,6 @@
       if (e.key === 'ArrowRight') show(i + 1);
     });
     show(0);
-  });
-
-  // ---- ticker: repeat the list once so the loop is seamless ----
-  document.querySelectorAll('.ticker ul').forEach(function (ul) {
-    [].slice.call(ul.children).forEach(function (li) {
-      var c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.appendChild(c);
-    });
   });
 
   // ---- reveal on scroll, and count numbers up the first time they show ----

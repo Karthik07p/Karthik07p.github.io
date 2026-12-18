@@ -1,24 +1,16 @@
-# Karthik's Portfolio
+# Karthik Pandurangan | Portfolio
 
-Live at **https://karthik07p.github.io**
+[Portfolio](https://karthik07p.github.io/) features six case studies and three additional projects under **More work**. Every visitor sees the same project order and résumé.
 
-PRDs, prototypes and analyses from B2B SaaS and AI products, built as a hand-written static site.
+## Evidence
 
-## Case studies
-- **From free trial to paid plan**: funnel analysis, PRD and clickable prototype
-- **SwasthyaSaathi**: vernacular GenAI triage assistant, live web app
-- **AI Try-On**: PRD for AR jewellery try-on
-- **Microsoft Link to Windows**: product teardown
-- **Problem framing**: 5W1H on two open-ended product problems
+- [Trial-to-paid](projects/trial-to-paid/) is an anonymised internship case with a fictional product and simulated CRM events.
+- [Olist](projects/olist-ecommerce/) covers 99,441 orders. Delivery timing and review scores are associated. [Queries and Power BI report](https://github.com/Karthik07p/olist-ecommerce-analysis).
+- [GMR](projects/gmr-retention/) covers 120+ learners across five villages. The [seven-slide brief](projects/gmr-retention/GMR-retention.pdf) separates internship work from retrospective recommendations.
+- Sales and travel demonstrations use fictional records.
 
-## Built with
-Plain HTML, CSS and JavaScript, with no framework or build step. Hosted on GitHub Pages. Light and dark themes.
+## Local preview
 
-## Run locally
-```
-python -m http.server 8765
-```
-Then open http://127.0.0.1:8765/
+Run `python -m http.server 8000 --bind 127.0.0.1` from the repository root and open [localhost](http://127.0.0.1:8000/). No build step is required. GitHub Pages serves the repository root.
 
-## Contact
-[LinkedIn](http://www.linkedin.com/in/karthik-pandurangan-2b660627a) · [GitHub](https://github.com/Karthik07p)
+To refresh the GMR deck, print the case page with Chromium using CSS page size, backgrounds enabled, no margins and no browser headers or footers.
